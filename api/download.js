@@ -1,8 +1,8 @@
 // Non-sebuf: returns XML/HTML, stays as standalone Vercel function
 export const config = { runtime: 'edge' };
 
-const RELEASES_URL = 'https://api.github.com/repos/koala73/worldmonitor/releases/latest';
-const RELEASES_PAGE = 'https://github.com/koala73/worldmonitor/releases/latest';
+const RELEASES_URL = 'https://api.github.com/repos/mejnecke-wq/VARGR/releases/latest';
+const RELEASES_PAGE = 'https://github.com/mejnecke-wq/VARGR/releases/latest';
 
 const PLATFORM_PATTERNS = {
   'windows-exe': (name) => name.endsWith('_x64-setup.exe'),
@@ -13,8 +13,8 @@ const PLATFORM_PATTERNS = {
 };
 
 const VARIANT_PREFIXES = {
-  full: ['world-monitor'],
-  world: ['world-monitor'],
+  full: ['vargr-systems'],
+  world: ['vargr-systems'],
   tech: ['tech-monitor'],
   finance: ['finance-monitor'],
 };
@@ -45,7 +45,7 @@ export default async function handler(req) {
     const res = await fetch(RELEASES_URL, {
       headers: {
         'Accept': 'application/vnd.github+json',
-        'User-Agent': 'WorldMonitor-Download-Redirect',
+        'User-Agent': 'VargrSystems-Download-Redirect',
       },
     });
 

@@ -87,14 +87,14 @@ async function initSettingsWindow(): Promise<void> {
   const wmMount = document.getElementById('worldmonitorApp');
   if (!llmMount || !apiMount) return;
 
-  // Mount WorldMonitor tab immediately — it doesn't depend on secrets
+  // Mount VARGR Systems tab immediately — it doesn't depend on secrets
   const wmTab = new WorldMonitorTab();
   if (wmMount) {
     wmMount.innerHTML = '';
     wmMount.appendChild(wmTab.getElement());
   }
 
-  // Load secrets then refresh WorldMonitor tab to reflect actual key status
+  // Load secrets then refresh VARGR Systems tab to reflect actual key status
   await loadDesktopSecrets();
   wmTab.refresh();
 
